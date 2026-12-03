@@ -1,0 +1,89 @@
+/* Anagram Alchemy: deep purple cauldron, gold tiles, one clear job per rule. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: #171224;
+  color: #f4efe8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#app { max-width: 1060px; margin: 0 auto; padding: 16px 20px 40px; }
+.topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 10px 4px 16px; border-bottom: 2px solid #3d3157;
+}
+.brand { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; }
+.timer { margin-left: auto; text-align: right; min-width: 150px; }
+#timer-text { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.timer-bar { height: 8px; background: #2b2140; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+#timer-fill { height: 100%; width: 100%; background: #7ee081; border-radius: 4px; }
+#timer-fill.low { background: #ff7a6e; }
+.score-box { font-size: 18px; color: #a89ec4; }
+.score-box strong { font-size: 28px; color: #f2c94c; }
+
+.screen { padding-top: 18px; }
+h1 { font-size: 42px; margin: 4px 0 2px; line-height: 1.05; }
+h2 { font-size: 21px; margin: 12px 0 6px; }
+.tagline { font-size: 20px; color: #a89ec4; margin: 0 0 8px; }
+.howto {
+  background: #221b33; border: 2px solid #3d3157; border-radius: 14px;
+  padding: 6px 22px 16px; margin: 16px 0;
+}
+.howto ol { font-size: 17px; line-height: 1.5; padding-left: 24px; }
+.controls { font-size: 17px; line-height: 1.6; }
+kbd {
+  background: #2b2140; border: 1px solid #3d3157; border-bottom-width: 3px;
+  border-radius: 6px; padding: 1px 8px; font-family: inherit; font-weight: 700;
+}
+.muted { color: #a89ec4; font-size: 16px; }
+.golden-text { color: #ff9f43; font-weight: 700; }
+
+.big-btn {
+  background: #f2c94c; color: #241a05; border: none; border-radius: 12px;
+  font-size: 21px; font-weight: 800; padding: 12px 28px; cursor: pointer;
+  font-family: inherit;
+}
+.big-btn:hover { background: #ffd95e; }
+.small-btn {
+  background: #2b2140; color: #f4efe8; border: 2px solid #3d3157; border-radius: 10px;
+  font-size: 16px; font-weight: 700; padding: 10px 16px; cursor: pointer; font-family: inherit;
+}
+.small-btn:hover { border-color: #b388ff; }
+
+.play-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 18px; margin-bottom: 14px;
+}
+.combo { color: #a89ec4; font-weight: 700; }
+.combo.hot { color: #7ee081; }
+.cauldron {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  background: #2b2140; border: 2px solid #3d3157; border-radius: 16px; padding: 18px;
+}
+.tile {
+  width: 64px; height: 64px; border: none; border-radius: 12px;
+  background: #f2c94c; color: #241a05; font-size: 34px; font-weight: 800;
+  font-family: inherit; cursor: pointer; line-height: 1;
+}
+.tile.golden { background: #ff9f43; box-shadow: 0 0 0 3px #ffd95e; }
+.tile.spent { background: #4a3f66; color: #8b7fb0; cursor: default; }
+.tile.guess-tile { background: #b388ff; color: #1c1030; }
+.tile.guess-slot { background: transparent; border: 2px dashed #3d3157; color: #3d3157; cursor: default; }
+.guess-area { text-align: center; margin-top: 18px; }
+.guess-row { display: flex; gap: 10px; justify-content: center; min-height: 64px; }
+.guess-buttons { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
+.message { font-size: 20px; font-weight: 700; text-align: center; min-height: 28px; margin: 14px 0 4px; }
+.message.good { color: #7ee081; }
+.message.bad { color: #ff7a6e; }
+.message.info { color: #a89ec4; }
+.shelf { margin-top: 10px; }
+.found-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.found-chip {
+  background: #221b33; border: 2px solid #3d3157; border-radius: 999px;
+  padding: 8px 16px; font-size: 18px; font-weight: 700;
+}
+.final-score-line { font-size: 26px; }
+.final-score-line strong { font-size: 44px; color: #f2c94c; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}

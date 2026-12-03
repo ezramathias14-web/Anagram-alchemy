@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anagram Alchemy — brew words from one cauldron</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">⚗️ Anagram Alchemy</div>
+    <div class="timer" aria-label="time left">
+      <span id="timer-text">1:30</span>
+      <div class="timer-bar"><div id="timer-fill"></div></div>
+    </div>
+    <div class="score-box">Score <strong id="score-text">0</strong></div>
+  </header>
+
+  <!-- How to play: the rules, the controls and the twist, on screen. -->
+  <section id="screen-title" class="screen">
+    <h1>Anagram Alchemy</h1>
+    <p class="tagline">One cauldron of letters. Ninety seconds. Brew every word you can.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>The cauldron holds one long word — <strong>BREWMASTER</strong>, <strong>WORDSMITH</strong>, <strong>STARLIGHT</strong> or <strong>MOONLIGHT</strong>.</li>
+        <li>Type letters or tap the tiles to build a word of <strong>3 or more letters</strong> using only the cauldron's letters, then press <strong>Enter</strong> to brew it.</li>
+        <li>Every brewed word scores <strong>length × length × 10</strong>. A word that uses the <span class="golden-text">golden letter</span> scores <strong>×2</strong>.</li>
+        <li>Brews in a row without a miss build a <strong>combo</strong> worth +25 each. A miss breaks the combo.</li>
+        <li>Stuck? Press <strong>H</strong> for a hint (−25 points). You have <strong>90 seconds</strong> — brew as many words as you can before the clock runs out.</li>
+      </ol>
+      <h2>Controls</h2>
+      <p class="controls">Type letters · <kbd>Enter</kbd> brew · <kbd>Backspace</kbd> take a letter back · <kbd>Esc</kbd> clear · <kbd>H</kbd> hint · mouse: tap tiles to add, tap your word to remove a letter</p>
+    </div>
+    <button id="start-btn" class="big-btn" type="button">Start brewing</button>
+    <p id="best-line" class="muted"></p>
+  </section>
+
+  <!-- The round. -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="play-head">
+      <div><span id="combo-text" class="combo">No combo yet</span></div>
+      <div id="golden-note" class="golden-text"></div>
+      <div><span id="found-count">0 brewed</span></div>
+    </div>
+    <div id="cauldron" class="cauldron" aria-label="cauldron letters"></div>
+    <div class="guess-area">
+      <div id="guess-row" class="guess-row" aria-label="your word"></div>
+      <p id="guess-points" class="muted">Brew a word of 3 or more letters</p>
+      <div class="guess-buttons">
+        <button id="brew-btn" class="big-btn" type="button">Brew it! ⏎</button>
+        <button id="clear-btn" class="small-btn" type="button">Clear</button>
+        <button id="hint-btn" class="small-btn" type="button">Hint −25 points (0 used)</button>
+      </div>
+    </div>
+    <p id="message" class="message info" role="status"></p>
+    <div class="shelf">
+      <h2>Your potions</h2>
+      <p id="found-empty" class="muted">Nothing brewed yet — the shelf is empty.</p>
+      <div id="found-list" class="found-list"></div>
+    </div>
+  </section>
+
+  <!-- Results. -->
+  <section id="screen-end" class="screen" hidden>
+    <h1>Time's up!</h1>
+    <p class="final-score-line">Your score: <strong id="final-score">0</strong></p>
+    <p id="final-best" class="muted"></p>
+    <p id="final-words" class="muted"></p>
+    <p id="final-best-word" class="muted"></p>
+    <div class="shelf">
+      <h2>Words you brewed</h2>
+      <div id="final-list" class="found-list"></div>
+    </div>
+    <button id="again-btn" class="big-btn" type="button">Brew another cauldron</button>
+  </section>
+</div>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
